@@ -1,0 +1,8 @@
+docker exec -it mosquitto mosquitto_pub -t "employees/kiosco_001" -m '{
+  "action": "created",
+  "employees": [{
+    "badge_code": "EMP006",
+    "name": "Carlos Ruiz",
+    "active": true
+  }]
+}'

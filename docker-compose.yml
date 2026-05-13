@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  kiosk:
+    build: .
+    container_name: kiosco
+    restart: always
+    environment:
+      - KIOSK_ID=${KIOSK_ID}
+      - MQTT_BROKER_URL=${MQTT_BROKER_URL}
+      - MQTT_USERNAME=${MQTT_USERNAME}
+      - MQTT_PASSWORD=${MQTT_PASSWORD}
+      - SYNC_INTERVAL_MINUTES=${SYNC_INTERVAL_MINUTES}
+      - BATCH_SIZE=${BATCH_SIZE}
+      - HEARTBEAT_INTERVAL_MINUTES=${HEARTBEAT_INTERVAL_MINUTES}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./kiosco.db:/app/kiosco.db
+      - ./data:/app/data

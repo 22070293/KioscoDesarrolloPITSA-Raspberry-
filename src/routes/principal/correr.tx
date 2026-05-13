@@ -1,0 +1,50 @@
+Windows PowerShell (kiosco-ui)
+
+Terminal 1 (backend)
+Set-Location "C:\Users\Chale\OneDrive\Escritorio\Proyectos Tec\kiosco-ui 2\kiosco-ui"
+Test-Path .\package.json
+npm rebuild better-sqlite3
+
+# Variables MQTT (contrato nuevo)
+$env:KIOSK_ID="kiosco_001"
+$env:MQTT_BROKER_URL="mqtt://localhost:1883"
+$env:MQTT_USERNAME=""
+$env:MQTT_PASSWORD=""
+$env:SYNC_INTERVAL_MINUTES="1"
+$env:BATCH_SIZE="100"
+$env:HEARTBEAT_INTERVAL_MINUTES="10"
+
+# Compatibilidad: tambien acepta MQTT_BROKER / MQTT_USER / MQTT_PASS / SYNC_INTERVAL
+npm run dev:server
+
+# Prueba automatica de flujo MQTT (requiere backend y broker arriba)
+npm run test:mqtt-flow
+
+# Prueba estricta (tambien exige recibir status/{KIOSK_ID})
+$env:SMOKE_REQUIRE_STATUS="1"
+$env:SMOKE_TIMEOUT_MS="180000"
+npm run test:mqtt-flow
+
+Terminal 2 (frontend)
+Set-Location "C:\Users\Chale\OneDrive\Escritorio\Proyectos Tec\kiosco-ui 2\kiosco-ui"
+npm run dev:frontend
+
+Mosquitto (Docker)
+# Ver si el contenedor esta corriendo
+docker ps | findstr mosquitto
+
+# Si no aparece, iniciarlo
+docker start mosquitto
+
+# Si no existe el contenedor, crearlo
+docker run -d --name mosquitto -p 1883:1883 eclipse-mosquitto
+
+Notas
+- / redirige automaticamente a /principal.
+- ID de empleado de prueba: EMP001
+- Health completo: http://localhost:3000/api/health
+- Sync log: http://localhost:3000/api/sync-log?limit=20
+- Guia de cambio a servidor real: INSTALACION_SERVIDOR_REAL.md
+
+
+
